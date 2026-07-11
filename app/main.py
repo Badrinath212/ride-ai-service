@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routes.analytics import router as analytics_router
+from app.routes.analytics import router as analytics_router
 
 
 app = FastAPI()

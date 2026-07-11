@@ -1,6 +1,6 @@
 from fastapi import APIRouter
-from services.analytics_service import AnalyticsService
-from models.analytics_request import Analytics_Request
+from app.services.analytics_service import AnalyticsService
+from app.models.analytics_request import Analytics_Request
 
 router = APIRouter(
     prefix="/analytics",

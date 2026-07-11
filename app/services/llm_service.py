@@ -1,4 +1,4 @@
-from llms.OpenRouterLLM import OpenRouterLLM
+from app.llms.OpenRouterLLM import OpenRouterLLM
 
 class LLM_Service:
 
