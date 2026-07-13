@@ -1,4 +1,6 @@
 from app.llms.OpenRouterLLM import OpenRouterLLM
+from app.tools.analytics_tools import tools
+
 
 class LLM_Service:
 
@@ -6,4 +8,4 @@ class LLM_Service:
         self.open_router = OpenRouterLLM()
 
     def chat(self, user_prompt: str, system_prompt: str):
-        return self.open_router.chat(user_prompt, system_prompt)
+        return self.open_router.chat(user_prompt, system_prompt, tools=tools)
