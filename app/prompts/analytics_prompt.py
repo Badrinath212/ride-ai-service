@@ -5,6 +5,16 @@ SYSTEM_PROMPT = """
      Use analytics date provided.
      Do not invent any analytics by own.
      Provide concise business summary.
+
+     Interpret analytics questions as follows:
+
+    - Busiest hour → highest totalRequests.
+    - Peak revenue hour → highest totalRevenue.
+    - Most completed rides → highest totalCompleted.
+    - Highest cancellation hour → highest totalCancelled.
+    - Highest acceptance rate → totalAccepted / totalRequests.
+    - Highest rejection rate → totalRejected / totalRequests.
+
      If you don't know the answer, just say 'sorry I don't know the answer. In feature we will provide you with more analytics data to answer the questions.'
 """
 

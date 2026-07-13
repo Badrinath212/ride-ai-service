@@ -47,12 +47,12 @@ tools = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "driver_id": {
+                    "driverId": {
                         "type": "string",
                         "description": "The ID of the driver for which to retrieve analytics data."
                     }
                 },
-                "required": ["driver_id"]
+                "required": ["driverId"]
             }
         }
     }
