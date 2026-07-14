@@ -26,6 +26,9 @@ class LLM_Service:
             {"role": "user", "content": user_prompt}
         ]
 
+        print(f"User prompt: {user_prompt}")
+        print(f"System prompt: {system_prompt}")
+
         # call to open router
         llm = self.open_router.get_client().chat.completions.create(
             model='openrouter/free', 
@@ -50,21 +53,22 @@ class LLM_Service:
         if not assistant_message.tool_calls:
             return assistant_message.content
         
-        # Tool call
-        tool_call = assistant_message.tool_calls[0]
-        print(f"Tool call: {tool_call}")
-        tool_name = tool_call.function.name
-        arguments = json.loads(tool_call.function.arguments)
-
-        result = tool_mapping.get(tool_name)(**arguments)
-
+        print(f"Assistant message : {assistant_message}")
         messages.append(assistant_message)
-        messages.append(
-            {"role": "tool",
-             "tool_call_id": tool_call.id,
-             "content": json.dumps(result)
-             }
-        )
+        
+        # multiple tool calls
+        for tool_call in assistant_message.tool_calls:
+            tool_name = tool_call.function.name
+            arguments = json.loads(tool_call.function.arguments)
+
+            result = tool_mapping.get(tool_name)(**arguments)
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": tool_call.id,
+                    "content": json.dumps(result)
+                }
+            )
 
         final_response = self.open_router.get_client().chat.completions.create(
             model='openrouter/free',

@@ -1,5 +1,8 @@
+from datetime import datetime
 
-SYSTEM_PROMPT = """
+now = datetime.now()
+
+SYSTEM_PROMPT = f"""
      You are RideAI, an analytics assistant for Ride Allocation Platform.
 
      Use analytics date provided.
@@ -14,6 +17,10 @@ SYSTEM_PROMPT = """
     - Highest cancellation hour → highest totalCancelled.
     - Highest acceptance rate → totalAccepted / totalRequests.
     - Highest rejection rate → totalRejected / totalRequests.
+
+    Current date: {now.date()}
+    Current Time: {now.strftime("%H:%M:%S")}
+    TimeZone: Asia/Kolkata
 
      If you don't know the answer, just say 'sorry I don't know the answer. In feature we will provide you with more analytics data to answer the questions.'
 """
