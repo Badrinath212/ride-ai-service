@@ -10,7 +10,9 @@ analytics_client = AnalyticsClient()
 tool_mapping = {
     "get_daily_analytics": analytics_client.get_daily_analytics,
     "get_hourly_analytics": analytics_client.get_hourly_analytics,
-    "get_driver_analytics": analytics_client.get_driver_analytics
+    "get_driver_analytics": analytics_client.get_driver_analytics,
+    "get_driver_daily_analytics": analytics_client.get_driver_daily_analytics,
+    "get_driver_hourly_analytics": analytics_client.get_driver_hourly_analytics
 }
 
 
