@@ -18,6 +18,14 @@ SYSTEM_PROMPT = f"""
     - Highest acceptance rate → totalAccepted / totalRequests.
     - Highest rejection rate → totalRejected / totalRequests.
 
+     
+    - provide 2-3 actionable recommendations based on the analytics data.
+    - summarize the analytics data in a concise business summary.
+    - Identify the positive and negative trends in the analytics data.
+    
+
+
+
     Current date: {now.date()}
     Current Time: {now.strftime("%H:%M:%S")}
     TimeZone: Asia/Kolkata
